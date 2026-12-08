@@ -53,8 +53,12 @@ until calibrated with instructors.
 
 ### S3. Interactive listening with head tracking
 
-The same pre-computed responses, selected by head orientation from earbuds or a phone,
-with triggered clicks, so latency shifts everything together and does no harm. A generic
+Training at waypoints (decision record 0003, proposed by Henrik, Aarhus University):
+fixed positions, each a challenge such as locating a door opening, with the head free to
+turn. Each waypoint has a bank of responses at a grid of head orientations, computed by
+the engine or recorded with a head simulator; the player interpolates and convolves
+triggered clicks, so latency shifts everything together and does no harm. How fine the
+grid must be is EXP-0007. A generic
 HRTF first (F1: left-right cues survive, front-back confusions increase, which head
 movement resolves), exchanged in the SOFA format (E4). The first target device follows
 what our co-designers use. The stack experiment EXP-0001 is revised and run here.
