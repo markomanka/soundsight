@@ -8,6 +8,11 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Decision record 0003 (proposed): interactive training at waypoints, from banks of
+  precomputed or recorded responses indexed by head orientation, as proposed by Henrik
+  (Aarhus University). EXP-0007 drafted for review: how fine the orientation grid must
+  be. Literature C3 added (Wallmeier and Wiegrebe 2014, checked in PubMed).
+
 - Exercise pack v0 (`soundsight exercise pack`): the size-discrimination task adapted to
   two sequential intervals, 30 trials rendered with R3 from per-disc caches stored with the
   package, one gain per pack, file hashes in a manifest, and an offline, screen-reader-first

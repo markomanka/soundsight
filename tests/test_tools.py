@@ -184,8 +184,8 @@ def test_policy_overrides_must_record_a_review(tmp_path: Path) -> None:
 REGISTER = """
 | ID | Citation | Used by | Kind | Checked |
 | --- | --- | --- | --- | --- |
-| A1 | Someone (2020). | decision 2 | Study | PubMed |
-| B2 | Another (2021). | EXP-0001 | Review | Unchecked |
+| A1 | Someone (2020). | docs/decisions/0001 | Study | PubMed |
+| B2 | Another (2021). | EXP-0001; docs/decisions/0001 | Review | Unchecked |
 """
 
 
@@ -202,6 +202,15 @@ def _repo(tmp_path: Path, decision: str, register: str = REGISTER) -> Path:
 def test_decision_citing_existing_evidence_passes(tmp_path: Path) -> None:
     root = _repo(tmp_path, "# D\n\nLiterature: A1, B2.\nExperiments: EXP-0001.\n")
     assert docs.check_repository(root) == []
+
+
+def test_decision_citing_an_entry_that_does_not_name_it_fails(tmp_path: Path) -> None:
+    register = REGISTER.replace("EXP-0001; docs/decisions/0001", "EXP-0001")
+    root = _repo(tmp_path, "Literature: A1, B2.\nExperiments: EXP-0001.\n", register)
+    assert docs.check_repository(root) == [
+        "0001-x.md: literature B2 does not name this record (decisions/0001) "
+        "in its 'Used by' column"
+    ]
 
 
 def test_decision_may_say_none_with_a_reason(tmp_path: Path) -> None:
@@ -426,3 +435,22 @@ def test_exp0006_stored_results_are_complete_and_consistent() -> None:
     assert s["accepted_dev"] == (
         s["m1_pass"] == s["m2_pass"] == 36 and cost["m3a_pass"] and cost["m3b_pass"]
     )
+
+
+def test_cited_literature_must_name_the_decision_as_consumer() -> None:
+    entries = {
+        "A1": ["Someone (2020). Title.", "docs/decisions/0007 (uses it)"],
+        "B2": ["Other (2021). Title.", "docs/roadmap.md"],
+    }
+    text = "# 7. Something\n\nLiterature: A1, B2.\nExperiments: EXP-0001.\n"
+    problems = docs.check_consumers("0007-something.md", text, entries)
+    assert problems == [
+        "0007-something.md: literature B2 does not name this record (decisions/0007) "
+        "in its 'Used by' column"
+    ]
+    reason = "Literature: none (a purely organisational decision).\n"
+    assert docs.check_consumers("0007-x.md", reason, entries) == []
+
+
+def test_repository_literature_register_names_every_citing_decision() -> None:
+    assert docs.check_repository() == []

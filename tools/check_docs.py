@@ -9,7 +9,8 @@ Rules (proposed by Kimi, kimi.ai, as the "docs-drift check"; see docs/quality/qu
 * each cites at least one identifier, or says "none" followed by a reason in brackets;
 * every literature identifier cited exists in docs/research/literature.md, and every
   experiment identifier is a file in docs/experiments/;
-* identifiers in the literature register are unique, and each entry names a consumer.
+* identifiers in the literature register are unique, and each entry names a consumer;
+* every entry a decision record cites names that record among its consumers.
 
 Usage, from the repository root:  python tools/check_docs.py
 """
@@ -93,10 +94,27 @@ def check_repository(root: Path = ROOT) -> list[str]:
     if not decisions:
         problems.append("no decision records found in docs/decisions/")
     for path in decisions:
-        problems += check_decision(
-            path.name, path.read_text(encoding="utf-8"), set(entries), experiments
-        )
+        text = path.read_text(encoding="utf-8")
+        problems += check_decision(path.name, text, set(entries), experiments)
+        problems += check_consumers(path.name, text, entries)
     return problems
+
+
+def check_consumers(name: str, text: str, entries: dict[str, list[str]]) -> list[str]:
+    """Return the cited entries whose "Used by" column does not name this record.
+
+    The register is read in both directions: a decision lists what it relies on, and
+    each entry lists the decisions that rely on it (rule 1), as ``docs/decisions/NNNN``.
+    """
+    cited = _cited(text, "Literature")
+    if cited is None or NONE_WITH_REASON.match(cited):
+        return []
+    tag = f"decisions/{name[:4]}"
+    return [
+        f"{name}: literature {i} does not name this record ({tag}) in its 'Used by' column"
+        for i in dict.fromkeys(LITERATURE_ID.findall(cited))
+        if i in entries and tag not in (entries[i][1] if len(entries[i]) > 1 else "")
+    ]
 
 
 def main() -> int:
