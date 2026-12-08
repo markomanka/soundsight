@@ -88,6 +88,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- CI and Experiments no longer cancel runs on main: each merge gets its own complete
+  run. On pull-request branches a newer push still cancels the older run.
 - Supported versions now follow SPEC 0: Python 3.13 or newer (was 3.12), NumPy 2.2 or
   newer (was 1.26), SciPy 1.15 or newer. The policy is written in CONTRIBUTING.md.
 
