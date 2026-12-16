@@ -66,7 +66,8 @@ what our co-designers use. The stack experiment EXP-0001 is revised and run here
 ### S4. Personal scenes
 
 Scan a familiar room with a phone, simplify it, assign surface materials, and generate
-exercises in it. Scans of homes are personal data and stay on the user's device unless
+exercises in it. Meshes from scans or from image-to-3D generators enter through the
+importer described in [the engine's next increments](acoustics/engine.md). Scans of homes are personal data and stay on the user's device unless
 they choose otherwise.
 
 ### S5. Live clicks on dedicated hardware
@@ -91,4 +92,11 @@ shown that the training works.
 2. Measurement: simulated echoes against recorded ones, starting with the simple scenes
    of the BRAS dataset (E3) and then our own binaural recordings. Not started.
 3. People: do trainees improve, and does it transfer? Needs an ethics-approved study
-   with our academic partners. Not started.
+   with our academic partners. Not started. Transfer is a prediction about conditions
+   under which no answers were collected (real clicks, real objects) from answers
+   collected under others (rendered echoes over headphones, at a provisional echo
+   level). I1 shows that such a prediction can become exact for each participant yet
+   need no common number of trials across a varied group, and that the obstruction
+   disappears, for the error model it studies, when the probability of hearing rises
+   with level, as psychometric functions do. It gives no sample sizes. The study protocol
+   should state which of the two guarantees it claims.
