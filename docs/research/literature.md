@@ -65,7 +65,23 @@ entries were added and four were retired. Changes are listed at the end.
 | E4 | AES69: SOFA, the file format for head-related transfer functions. | docs/roadmap.md S3 (interchange of generic and personal HRTFs); docs/decisions/0003 (exchange of HRTFs if room and head are later separated). | Standard | Unchecked |
 | F1 | Wenzel EM, Arruda M, Kistler DJ, Wightman FL (1993). Localization using nonindividualized head-related transfer functions. *J. Acoust. Soc. Am.* 94(1):111-123. doi:10.1121/1.407089 | docs/roadmap.md S3: a generic HRTF preserves left-right cues for most listeners but increases front-back and up-down confusions, which is the argument for head tracking before personal HRTFs; docs/decisions/0003 (personal HRTFs as a later option, not a precondition). | Experiment, 16 listeners | PubMed 2026-11-15 |
 
+## P. Wave physics background
+
+| ID | Citation | Used by, and what we take from it | Kind | Checked |
+| --- | --- | --- | --- | --- |
+| P1 | Georgi H (1993). *The Physics of Waves*. Prentice Hall, Englewood Cliffs, NJ. | docs/acoustics/background.md: linearity and time translation invariance (why an echo is the click convolved with an impulse response), the bandwidth-duration bound (why short clicks are broadband), impedance and reflection (why hard objects are modelled as rigid), spherical spreading, and the near-field criterion that places the size-discrimination discs across the near-far transition. Cited by section, not reproduced (publisher's copyright). Its diffraction chapter covers openings in an infinite screen, not finite rigid objects: it is background, not a reference for the engine (H1 to H3 are). | Undergraduate textbook | Title page and contents of the version dated 2007-06-10, 2026-12-16; not indexed in PubMed |
+
+## I. Statistical inference
+
+| ID | Citation | Used by, and what we take from it | Kind | Checked |
+| --- | --- | --- | --- | --- |
+| I1 | Caprio M (2026). Bernhard Riemann, the imprecise probabilist. arXiv:2612.15215v1 [math.PR]. | docs/roadmap.md, validation (people): predicting performance under conditions where no data were collected, from answers collected under others. A prediction can become exact for each fixed population yet need no common number of trials across a family of populations; when the probability of hearing rises with stimulus level, that obstruction disappears for the error model studied (its Appendix B.1). The hearing experiment is a vehicle for a result in number theory: its error law is constructed, not acoustic, and its results give no learning rates, so it cannot set sample sizes. | Theoretical preprint, not peer reviewed; main equivalence formally verified in Lean, Appendix B.1 by hand only | arXiv full text 2026-12-16 |
+
 ## Changes after the initial review
+
+- **2026-12-16:** added P1 (physics background for docs/acoustics/background.md) and I1
+  (transfer of predictions between conditions, for the validation plan in
+  docs/roadmap.md). Neither is indexed in PubMed.
 
 - **2026-12-08:** the "Used by" column now names every decision record that cites an
   entry (A3, B2, D3, H1, H2, H3 for record 0002; A3, A4, B1, E4, F1 for record 0003), and

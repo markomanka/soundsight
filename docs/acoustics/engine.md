@@ -2,7 +2,8 @@
 
 The production engine chosen in [decision 2](../decisions/0002-acoustic-engine.md):
 geometric acoustics with edge diffraction. This page states what the current increment
-computes, how it is checked and where it may be used. Code:
+computes, how it is checked and where it may be used; the underlying physics is explained
+for non-specialists in [background](background.md). Code:
 `soundsight.acoustics.engine`. Literature identifiers refer to
 [docs/research/literature.md](../research/literature.md).
 
@@ -67,6 +68,16 @@ experiment [EXP-0003](../experiments/EXP-0003-size-discrimination-discs.md):
    frequency range.
 2. **Several objects, with occlusion.** The current API takes one plate on purpose:
    summing plates without visibility tests would give wrong answers silently.
+   Objects from other sources (phone scans, CAD drawings, or image-to-3D generators such
+   as Direct3D-V3) arrive as meshes of up to millions of faces, far finer than matters at
+   click wavelengths (9 to 17 cm between 2 and 4 kHz). They need an importer that fixes
+   the scale from one known dimension, simplifies the shape to an acoustic level of
+   detail, splits it into shapes the engine supports and records where it came from.
+   How far a shape can be simplified before its echo changes beyond budget is a question
+   for a pre-registered experiment with the wave solver as referee, whatever produced the
+   shape. Image-to-3D generators stay outside the repository: they need a GPU, and some
+   of their components carry non-commercial or separate licences; a shape generated from
+   one photograph also invents the object's hidden side and has no reliable size.
 3. Rigid boxes (wedges of 270 degrees), absorbing surfaces, rooms, and two ears.
 
 Each increment comes with a canonical problem and a reference before the engine is
