@@ -16,7 +16,7 @@ C = an.SPEED_OF_SOUND
 
 
 def _f(ka: float | np.ndarray, a: float) -> np.ndarray:
-    return np.atleast_1d(ka) * C / (2 * np.pi * a)
+    return np.asarray(np.atleast_1d(ka) * C / (2 * np.pi * a))
 
 
 @pytest.mark.parametrize("bad", [[0.0], [-1.0], [np.nan], [np.inf]])

@@ -72,7 +72,7 @@ def band_ka(lo: float, hi: float) -> np.ndarray:
 
 
 def _hz(ka: np.ndarray) -> np.ndarray:
-    return ka * SPEED_OF_SOUND / (2.0 * math.pi * RADIUS_M)
+    return np.asarray(ka * SPEED_OF_SOUND / (2.0 * math.pi * RADIUS_M))
 
 
 def reference_run(name: str) -> fdtd.EchoRatio:
